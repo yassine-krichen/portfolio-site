@@ -1,4 +1,5 @@
 import { Container } from '@/components/layout/container';
+import { CareerPath } from '@/components/ui/career-path';
 import { Reveal } from '@/components/ui/reveal';
 import { OrgLogo } from '@/components/ui/org-logo';
 import { SectionLabel } from '@/components/ui/section-label';
@@ -31,6 +32,17 @@ export function About() {
                 </Reveal>
               ))}
             </div>
+          </div>
+        </div>
+
+        <div className="mt-20">
+          <Reveal variant="fade">
+            <h3 className="font-mono text-xs tracking-widest text-muted uppercase">
+              The path so far
+            </h3>
+          </Reveal>
+          <div className="mt-8">
+            <CareerPath />
           </div>
         </div>
 

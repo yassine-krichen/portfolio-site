@@ -69,6 +69,12 @@ export type CaseStudy = {
 
 export type ClientDelivery = {
   name: string;
+  /** what the client is, shown above the name */
+  client: string;
+  /** screenshot of the live site in /public/shots */
+  shot: string;
+  /** host shown in the browser frame */
+  host: string;
   description: string;
   stack: string[];
   links: ProjectLink[];
@@ -370,6 +376,9 @@ const caseStudies: CaseStudy[] = [
 const clientDeliveries: ClientDelivery[] = [
   {
     name: 'Vehicle inspection app',
+    client: 'Auto repair shop',
+    shot: '/shots/vehicle-inspection.webp',
+    host: 'vehicle-inspection-app.vercel.app',
     description:
       'Multi-point inspection and invoicing for an auto repair shop (Prince Auto Works). A 31-item tablet checklist, revocable public report links for customers, invoices and PDF export. Authorization is enforced by Postgres row-level security, not only in application code.',
     stack: ['Next.js', 'Supabase', 'Zod', 'jsPDF'],
@@ -380,6 +389,9 @@ const clientDeliveries: ClientDelivery[] = [
   },
   {
     name: 'Day & Night Event Hall',
+    client: 'Event venue, Staten Island NY',
+    shot: '/shots/day-night-event-hall.webp',
+    host: 'day-night-event-hall.vercel.app',
     description:
       'Four-page site for an event hall in Staten Island, NY, with a gallery lightbox, preloader, parallax and an embedded map.',
     stack: ['Next.js', 'Tailwind CSS', 'Framer Motion'],
@@ -387,6 +399,9 @@ const clientDeliveries: ClientDelivery[] = [
   },
   {
     name: 'JDN Roofing',
+    client: 'Family roofing contractor',
+    shot: '/shots/jdn-roofing.webp',
+    host: 'jdn-roofing.com',
     description:
       'Marketing site for a family roofing contractor: gallery, partner brands, reviews and an estimate-request form, revised after the client’s content requests.',
     stack: ['Next.js', 'Tailwind CSS', 'Framer Motion'],
@@ -563,7 +578,7 @@ const credentialGroups: CredentialGroup[] = [
       },
       {
         name: 'Webmaster, IEEE AINS 4.0 organizing committee',
-        logo: 'ieee',
+        logo: 'ieeecs',
         issuer: 'Listed on the committee page',
         date: 'Sep 2025 – Jun 2026',
         href: 'https://www.ai-national-summit.tech/organization-communittee',
@@ -578,9 +593,9 @@ const stack: StackGroup[] = [
     items: [
       { icon: 'siLanggraph', name: 'LangGraph' },
       { icon: 'siLangchain', name: 'LangChain' },
-      { name: 'RAG' },
-      { name: 'pgvector' },
-      { name: 'ChromaDB' },
+      { icon: 'rag', name: 'RAG' },
+      { icon: 'pgvector', name: 'pgvector' },
+      { icon: 'chromadb', name: 'ChromaDB' },
       { icon: 'siOllama', name: 'Ollama' },
       { icon: 'siModelcontextprotocol', name: 'MCP' },
       { icon: 'siClaudecode', name: 'Claude Code' },
@@ -598,7 +613,7 @@ const stack: StackGroup[] = [
       { icon: 'siDotnet', name: 'ASP.NET Core' },
       { icon: 'siExpress', name: 'Express' },
       { icon: 'siGraphql', name: 'GraphQL' },
-      { name: 'WebSockets' },
+      { icon: 'websockets', name: 'WebSockets' },
     ],
   },
   {
@@ -620,9 +635,9 @@ const stack: StackGroup[] = [
       { icon: 'siPython', name: 'Python' },
       { icon: 'siTypescript', name: 'TypeScript' },
       { icon: 'siJavascript', name: 'JavaScript' },
-      { name: 'Java' },
+      { icon: 'java', name: 'Java' },
       { icon: 'siSharp', name: 'C#' },
-      { name: 'SQL' },
+      { icon: 'sql', name: 'SQL' },
     ],
   },
 ];

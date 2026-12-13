@@ -5,11 +5,10 @@ import { ProjectLinks } from '@/components/ui/project-links';
 import { ProjectMark } from '@/components/ui/project-mark';
 import { Reveal } from '@/components/ui/reveal';
 import { SectionLabel } from '@/components/ui/section-label';
+import { ClientDeliveries } from './client-deliveries';
 import { MeasurementLog } from './measurement-log';
 import { site } from '@/content/site';
-
-const tagClass =
-  'border border-hairline px-2.5 py-1 font-mono text-xs text-muted';
+import { TechTag } from '@/components/ui/tech-tag';
 
 /** Home-page index of case studies, plus the lighter client-delivery list. */
 export function Work() {
@@ -36,13 +35,13 @@ export function Work() {
         </div>
 
         <ul className="mt-16 border-t border-hairline">
-          {site.caseStudies.map((study) => (
+          {site.caseStudies.map((study, i) => (
             <li
               key={study.slug}
               data-cursor="view case study"
               className="group border-b border-hairline transition-colors duration-300 hover:bg-surface"
             >
-              <Reveal variant="fade-up">
+              <Reveal variant="slide-x" direction={i % 2 === 0 ? -1 : 1} duration={0.9}>
                 <article className="relative grid gap-6 px-5 py-8 md:px-8 lg:grid-cols-12 lg:items-start lg:gap-8 lg:py-10">
                   <div className="lg:col-span-5">
                     <p className="flex items-center gap-3 font-mono text-[0.7rem] tracking-widest text-muted uppercase">
@@ -82,9 +81,7 @@ export function Work() {
                   <div className="flex flex-col gap-5 lg:col-span-4">
                     <ul className="flex flex-wrap gap-2">
                       {study.stack.slice(0, 5).map((tag) => (
-                        <li key={tag} className={tagClass}>
-                          {tag}
-                        </li>
+                        <TechTag key={tag} name={tag} />
                       ))}
                     </ul>
                     <ProjectLinks name={study.name} links={study.links} />
@@ -95,37 +92,7 @@ export function Work() {
           ))}
         </ul>
 
-        <Reveal variant="fade" delay={0.1}>
-          <h3 className="mt-20 font-mono text-xs tracking-widest text-muted uppercase">
-            Client deliveries
-          </h3>
-        </Reveal>
-        <ul className="mt-6 border-t border-hairline">
-          {site.clientDeliveries.map((client) => (
-            <li key={client.name} className="border-b border-hairline">
-              <Reveal variant="fade">
-                <article className="grid gap-4 px-5 py-7 md:px-8 lg:grid-cols-12 lg:items-start lg:gap-8">
-                  <h4 className="font-display text-xl font-semibold tracking-tight text-text lg:col-span-3">
-                    {client.name}
-                  </h4>
-                  <p className="font-body text-base leading-relaxed text-muted lg:col-span-5">
-                    {client.description}
-                  </p>
-                  <div className="flex flex-col gap-4 lg:col-span-4">
-                    <ul className="flex flex-wrap gap-2">
-                      {client.stack.map((tag) => (
-                        <li key={tag} className={tagClass}>
-                          {tag}
-                        </li>
-                      ))}
-                    </ul>
-                    <ProjectLinks name={client.name} links={client.links} />
-                  </div>
-                </article>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
+        <ClientDeliveries />
 
         <Reveal variant="fade" delay={0.1}>
           <p className="mt-8 font-mono text-xs tracking-wide text-muted">

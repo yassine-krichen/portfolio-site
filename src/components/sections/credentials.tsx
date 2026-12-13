@@ -29,6 +29,7 @@ function CredentialRow({ item }: { item: Credential }) {
       href={item.href}
       target="_blank"
       rel="noopener noreferrer"
+      data-cursor="verify ↗"
       aria-label={`${item.name}, ${item.issuer}: verify (opens in a new tab)`}
       className="group/row flex items-start justify-between gap-4 py-4"
     >

@@ -5,10 +5,10 @@ import { SectionLabel } from '@/components/ui/section-label';
 import { SplitText } from '@/components/ui/split-text';
 import { site, hasLink, displayUrl } from '@/content/site';
 
-const socialLinks: { label: string; logo: OrgLogoKey; value: string; href: string }[] = [
-  { label: 'Email', logo: 'email', value: site.email, href: `mailto:${site.email}` },
-  { label: 'LinkedIn', logo: 'linkedin', value: displayUrl(site.linkedin), href: site.linkedin },
-  { label: 'GitHub', logo: 'github', value: displayUrl(site.github), href: site.github },
+const socialLinks: { label: string; cursor: string; logo: OrgLogoKey; value: string; href: string }[] = [
+  { label: 'Email', cursor: 'say hi', logo: 'email', value: site.email, href: `mailto:${site.email}` },
+  { label: 'LinkedIn', cursor: 'connect', logo: 'linkedin', value: displayUrl(site.linkedin), href: site.linkedin },
+  { label: 'GitHub', cursor: 'browse repos', logo: 'github', value: displayUrl(site.github), href: site.github },
 ];
 
 export function Contact() {
@@ -39,6 +39,7 @@ export function Contact() {
                 <li key={link.label}>
                   <a
                     href={href}
+                    data-cursor={link.cursor}
                     {...(!isEmail && live
                       ? { target: '_blank', rel: 'noopener noreferrer' }
                       : {})}

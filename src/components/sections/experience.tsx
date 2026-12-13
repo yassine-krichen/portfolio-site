@@ -2,11 +2,13 @@ import Link from 'next/link';
 import type { CSSProperties } from 'react';
 
 import { Container } from '@/components/layout/container';
+import { MetricIcon } from '@/components/ui/metric-icon';
 import { OrgLogo } from '@/components/ui/org-logo';
 import { ProjectLinks } from '@/components/ui/project-links';
 import { Reveal } from '@/components/ui/reveal';
 import { SectionLabel } from '@/components/ui/section-label';
 import { site } from '@/content/site';
+import { TechTag } from '@/components/ui/tech-tag';
 
 /** Reverse-chronological timeline; the rail is the only structural ornament. */
 export function Experience() {
@@ -29,9 +31,9 @@ export function Experience() {
                 aria-hidden
                 className="absolute top-[0.45rem] -left-[5px] h-[9px] w-[9px] bg-accent"
               />
-              <Reveal variant="fade-up">
                 <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
-                  <header className="lg:col-span-4">
+                  <Reveal variant="slide-x" direction={-1} className="lg:col-span-4">
+                  <header>
                     <p className="font-mono text-xs tracking-widest text-accent">
                       {job.period}
                     </p>
@@ -51,17 +53,15 @@ export function Experience() {
                     </p>
                     <ul className="mt-5 flex flex-wrap gap-2">
                       {job.stack.map((tag) => (
-                        <li
-                          key={tag}
-                          className="border border-hairline px-2.5 py-1 font-mono text-xs text-muted"
-                        >
-                          {tag}
-                        </li>
+                        <TechTag key={tag} name={tag} />
                       ))}
                     </ul>
                   </header>
+                  </Reveal>
 
-                  <div className="lg:col-span-8">
+                  {/* Details land after the role, so the eye reads who, then what. */}
+                  <Reveal variant="fade-up" delay={0.25} className="lg:col-span-8">
+                  <div>
                     <p className="max-w-2xl font-body text-lg leading-relaxed text-text">
                       {job.summary}
                     </p>
@@ -71,11 +71,17 @@ export function Experience() {
                       style={{ '--n': job.highlights.length } as CSSProperties}
                     >
                       {job.highlights.map((item) => (
-                        <div key={item.label} className="flex flex-col-reverse justify-end bg-surface p-4">
+                        <div key={item.label} className="relative flex flex-col-reverse justify-end overflow-hidden bg-surface p-4">
+                          <MetricIcon
+                            figure={item.figure}
+                            label={item.label}
+                            className="absolute -right-2 -bottom-2 h-14 w-14 text-accent opacity-[0.07]"
+                          />
                           <dt className="mt-2 font-mono text-[0.7rem] leading-snug text-muted">
                             {item.label}
                           </dt>
-                          <dd className="font-display text-xl font-bold tracking-tight text-accent sm:text-2xl">
+                          <dd className="flex items-center gap-2 font-display text-xl font-bold tracking-tight text-accent sm:text-2xl">
+                            <MetricIcon figure={item.figure} label={item.label} className="h-4 w-4 shrink-0" />
                             {item.figure}
                           </dd>
                         </div>
@@ -102,6 +108,7 @@ export function Experience() {
                         {job.caseSlug && (
                           <Link
                             href={`/work/${job.caseSlug}`}
+                            data-cursor="read it"
                             className="font-mono text-xs tracking-wide text-text underline decoration-hairline underline-offset-8 transition-colors hover:text-accent hover:decoration-accent"
                           >
                             Read the case study
@@ -116,8 +123,8 @@ export function Experience() {
                       </div>
                     )}
                   </div>
+                  </Reveal>
                 </div>
-              </Reveal>
             </li>
           ))}
         </ol>

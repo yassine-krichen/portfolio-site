@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from 'motion/react';
 import Link from 'next/link';
 
+import { MetricIcon } from '@/components/ui/metric-icon';
 import { ProjectMark } from '@/components/ui/project-mark';
 import { projectColor } from '@/content/project-identity';
 import { EASE_OUT } from '@/lib/motion';
@@ -39,7 +40,13 @@ export function MeasurementLog() {
                 style={{ background: projectColor(study.slug) }}
               />
             </span>
-            <span className="font-display text-xl font-bold tracking-tight text-text">
+            <span className="flex items-center gap-2 whitespace-nowrap font-display text-lg font-bold tracking-tight text-text">
+              <MetricIcon
+                figure={study.headline.figure}
+                label={study.headline.label}
+                className="h-3.5 w-3.5 shrink-0"
+                color={projectColor(study.slug)}
+              />
               {study.headline.figure}
             </span>
             <span className="mt-auto">

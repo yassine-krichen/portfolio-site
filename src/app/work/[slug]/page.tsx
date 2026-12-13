@@ -7,6 +7,7 @@ import { SiteFooter } from '@/components/layout/site-footer';
 import { SiteHeader } from '@/components/layout/site-header';
 import { ArchitectureDiagram } from '@/components/ui/architecture-diagram';
 import { FlowDiagram } from '@/components/ui/flow-diagram';
+import { MetricIcon } from '@/components/ui/metric-icon';
 import { ProjectCover } from '@/components/ui/project-cover';
 import { ProjectLinks } from '@/components/ui/project-links';
 import { ScrollProgress } from '@/components/ui/scroll-progress';
@@ -16,6 +17,7 @@ import { projectArchitecture } from '@/content/project-architecture';
 import { projectFlows } from '@/content/project-flows';
 import { projectColor } from '@/content/project-identity';
 import { getCaseStudy, site } from '@/content/site';
+import { TechTag } from '@/components/ui/tech-tag';
 
 type CaseStudyPageProps = {
   params: Promise<{ slug: string }>;
@@ -180,12 +182,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                   </h2>
                   <ul className="mt-5 flex flex-wrap gap-2">
                     {study.stack.map((tag) => (
-                      <li
-                        key={tag}
-                        className="border border-hairline px-2.5 py-1 font-mono text-xs text-muted"
-                      >
-                        {tag}
-                      </li>
+                      <TechTag key={tag} name={tag} />
                     ))}
                   </ul>
                 </div>
@@ -221,12 +218,19 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                   {study.results.map((metric) => (
                     <div
                       key={metric.label}
-                      className="flex flex-col-reverse justify-end bg-surface p-6"
+                      className="relative flex flex-col-reverse justify-end overflow-hidden bg-surface p-6"
                     >
+                      <MetricIcon
+                        figure={metric.figure}
+                        label={metric.label}
+                        className="absolute -right-4 -bottom-4 h-28 w-28 opacity-[0.08]"
+                        color={color}
+                      />
                       <dt className="mt-3 font-mono text-xs leading-relaxed text-muted">
                         {metric.label}
                       </dt>
-                      <dd className="font-display text-3xl font-bold tracking-tight text-text md:text-4xl">
+                      <dd className="flex items-center gap-3 font-display text-3xl font-bold tracking-tight text-text md:text-4xl">
+                        <MetricIcon figure={metric.figure} label={metric.label} className="h-6 w-6 shrink-0" color={color} />
                         {metric.figure}
                       </dd>
                     </div>

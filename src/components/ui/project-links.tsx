@@ -27,6 +27,7 @@ export function ProjectLinks({ name, links, className = '' }: ProjectLinksProps)
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
+              data-cursor={isLive ? 'open live ↗' : 'view source'}
               aria-label={`${name}: ${link.label ?? ''} ${
                 isLive ? 'live site' : 'source code on GitHub'
               } (opens in a new tab)`.replace(/\s+/g, ' ')}
