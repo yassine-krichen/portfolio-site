@@ -1,6 +1,7 @@
 import { Container } from '@/components/layout/container';
 import { Reveal } from '@/components/ui/reveal';
 import { SectionLabel } from '@/components/ui/section-label';
+import { ServiceIllustration } from '@/components/ui/service-illustration';
 import { site } from '@/content/site';
 
 export function Services() {
@@ -24,6 +25,9 @@ export function Services() {
               delay={i * 0.12}
               className="group h-full bg-surface p-8 transition-colors duration-300 hover:bg-surface-2"
             >
+              <div className="-mx-2 mb-8">
+                <ServiceIllustration label={service.label} />
+              </div>
               <span className="font-mono text-xs tracking-widest text-accent">
                 {service.label}
               </span>

@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { siGithub, siOrange } from 'simple-icons';
+import { siClaude, siGithub, siIeee, siNvidia, siOrange } from 'simple-icons';
 
 /**
  * Logo tiles for employers, schools and contact channels. Real logos where a
@@ -15,7 +15,10 @@ export type OrgLogoKey =
   | 'iset'
   | 'github'
   | 'linkedin'
-  | 'email';
+  | 'email'
+  | 'nvidia'
+  | 'claude'
+  | 'ieee';
 
 type OrgLogoProps = {
   logo: OrgLogoKey;
@@ -46,9 +49,9 @@ function BrandPath({ path, color, label }: { path: string; color: string; label:
 function LinkedinGlyph() {
   return (
     <svg viewBox="0 0 24 24" role="img" aria-label="LinkedIn" className="h-3/5 w-3/5">
-      <rect x="3" y="9" width="4" height="12" fill="#ffffff" />
-      <rect x="3" y="3" width="4" height="4" fill="#ffffff" />
-      <path d="M10 9h4v2c.8-1.4 2.2-2.3 4-2.3 2.8 0 4 1.9 4 5V21h-4v-6.6c0-1.6-.6-2.5-1.9-2.5S14 12.9 14 14.4V21h-4z" fill="#ffffff" />
+      <rect x="3" y="9" width="4" height="12" fill="var(--color-text)" />
+      <rect x="3" y="3" width="4" height="4" fill="var(--color-text)" />
+      <path d="M10 9h4v2c.8-1.4 2.2-2.3 4-2.3 2.8 0 4 1.9 4 5V21h-4v-6.6c0-1.6-.6-2.5-1.9-2.5S14 12.9 14 14.4V21h-4z" fill="var(--color-text)" />
     </svg>
   );
 }
@@ -95,16 +98,36 @@ export function OrgLogo({ logo, size = 'md' }: OrgLogoProps) {
           <BrandPath path={siOrange.path} color={`#${siOrange.hex}`} label="Orange" />
         </span>
       );
+    // Contact channels share one monochrome style.
     case 'github':
       return (
-        <span className={`${tile} bg-white`}>
-          <BrandPath path={siGithub.path} color="#181717" label="GitHub" />
+        <span className={`${tile} border border-hairline bg-surface-2`}>
+          <BrandPath path={siGithub.path} color="var(--color-text)" label="GitHub" />
         </span>
       );
     case 'linkedin':
       return (
-        <span className={`${tile} bg-[#0a66c2]`}>
+        <span className={`${tile} border border-hairline bg-surface-2`}>
           <LinkedinGlyph />
+        </span>
+      );
+    // Issuers keep their brand color: the recognition is the point.
+    case 'nvidia':
+      return (
+        <span className={`${tile} bg-black`}>
+          <BrandPath path={siNvidia.path} color={`#${siNvidia.hex}`} label="NVIDIA" />
+        </span>
+      );
+    case 'claude':
+      return (
+        <span className={`${tile} bg-[#f5f0e8]`}>
+          <BrandPath path={siClaude.path} color={`#${siClaude.hex}`} label="Claude by Anthropic" />
+        </span>
+      );
+    case 'ieee':
+      return (
+        <span className={`${tile} bg-white`}>
+          <BrandPath path={siIeee.path} color={`#${siIeee.hex}`} label="IEEE" />
         </span>
       );
     default:

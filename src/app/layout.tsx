@@ -5,6 +5,8 @@ import { site, SITE_URL } from '@/content/site';
 import { PersonJsonLd } from '@/components/seo/person-jsonld';
 import './globals.css';
 import { CursorFollower } from '@/components/ui/cursor-follower';
+import { SmoothScroll } from '@/components/ui/smooth-scroll';
+import 'lenis/dist/lenis.css';
 
 const spaceGrotesk = Space_Grotesk({
   variable: '--font-space-grotesk',
@@ -81,6 +83,7 @@ export default function RootLayout({
         <PersonJsonLd />
         {children}
         <CursorFollower />
+        <SmoothScroll />
       </body>
     </html>
   );

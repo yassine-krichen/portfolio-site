@@ -35,20 +35,20 @@ export function Hero() {
       {/* Portrait sits behind the text on the right and fades into the page. */}
       <motion.div
         style={reduceMotion ? undefined : { y: panelY, opacity: panelOpacity }}
-        className="absolute inset-y-0 right-0 hidden w-[min(46vw,72svh)] items-center lg:flex"
+        className="absolute inset-y-0 right-[6vw] hidden w-[min(44vw,74svh)] items-center lg:flex xl:right-[9vw]"
       >
         <div
           className="w-full"
           style={{
             maskImage:
-              'radial-gradient(ellipse 62% 58% at 52% 46%, black 40%, transparent 92%)',
+              'radial-gradient(ellipse 50% 50% at 50% 48%, black 38%, transparent 100%)',
             WebkitMaskImage:
-              'radial-gradient(ellipse 62% 58% at 52% 46%, black 40%, transparent 92%)',
+              'radial-gradient(ellipse 50% 50% at 50% 48%, black 38%, transparent 100%)',
           }}
         >
           <AsciiPortrait />
         </div>
-        <p className="pointer-events-none absolute bottom-8 right-8 font-mono text-[0.65rem] tracking-widest text-muted uppercase">
+        <p className="pointer-events-none absolute bottom-10 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[0.65rem] tracking-widest text-muted uppercase">
           ~/portrait.txt · move your cursor over it
         </p>
       </motion.div>

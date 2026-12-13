@@ -8,7 +8,7 @@ import { PORTRAIT_COLS, PORTRAIT_ROWS, portraitLevels } from '@/content/portrait
 const RAMP = ' .:-=+*#%@';
 const GLITCH = '01<>/\\{}[]#*+=';
 const RADIUS = 6; // cells
-const DECAY = 0.035; // per frame
+const DECAY = 0.012; // per frame; slow so the trail lingers
 
 /**
  * The hero portrait, drawn as text on a canvas. Characters near the pointer
@@ -62,14 +62,15 @@ export function AsciiPortrait() {
           const h = heat[i];
           if (level === 0 && h < 0.05) continue;
           if (h > 0.05) {
-            if (!glyphs[i] || Math.random() < 0.25) {
+            if (!glyphs[i] || Math.random() < 0.06) {
               glyphs[i] = GLITCH[(Math.random() * GLITCH.length) | 0];
             }
-            ctx.globalAlpha = Math.min(1, 0.35 + h);
+            ctx.globalAlpha = Math.min(0.9, 0.25 + h);
             ctx.fillStyle = accent;
             ctx.fillText(glyphs[i], x * cellW, y * cellH);
           } else {
-            ctx.globalAlpha = 0.3 + (level / 9) * 0.7;
+            // Kept dim so the portrait sits in the page rather than on top of it.
+            ctx.globalAlpha = 0.12 + (level / 9) * 0.5;
             ctx.fillStyle = '#ececec';
             ctx.fillText(RAMP[level], x * cellW, y * cellH);
           }

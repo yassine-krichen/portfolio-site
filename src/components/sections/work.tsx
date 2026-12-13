@@ -19,8 +19,6 @@ export function Work() {
         <Reveal variant="fade">
           <SectionLabel>~/work</SectionLabel>
         </Reveal>
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-7">
         <Reveal variant="fade-up" delay={0.08}>
           <h2 className="mt-8 max-w-3xl font-display text-3xl font-bold leading-tight tracking-tight text-text md:text-5xl">
             Selected work, with the numbers and their limits.
@@ -33,16 +31,15 @@ export function Work() {
             holding.
           </p>
         </Reveal>
-        </div>
-        <Reveal variant="fade-up" delay={0.2} className="lg:col-span-5">
+        <div className="mt-12">
           <MeasurementLog />
-        </Reveal>
         </div>
 
         <ul className="mt-16 border-t border-hairline">
           {site.caseStudies.map((study) => (
             <li
               key={study.slug}
+              data-cursor="view case study"
               className="group border-b border-hairline transition-colors duration-300 hover:bg-surface"
             >
               <Reveal variant="fade-up">

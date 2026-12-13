@@ -4,63 +4,53 @@ import { motion, useReducedMotion } from 'motion/react';
 import Link from 'next/link';
 
 import { ProjectMark } from '@/components/ui/project-mark';
+import { projectColor } from '@/content/project-identity';
 import { EASE_OUT } from '@/lib/motion';
 import { site } from '@/content/site';
 
 /**
- * Index of every case study's headline number as an eval log. It says
- * "measured" by showing the measurements instead of decorating around them.
+ * Every case study's headline number in one horizontal strip: the fastest
+ * way to see what was measured before reading any project.
  */
 export function MeasurementLog() {
   const reduceMotion = useReducedMotion();
-  const rows = site.caseStudies;
 
   return (
-    <div className="border border-hairline bg-surface/80 backdrop-blur-sm">
-      <div className="flex items-center justify-between border-b border-hairline px-5 py-3">
-        <span className="font-mono text-[0.65rem] tracking-widest text-muted uppercase">
-          ~/measurements
-        </span>
-        <span className="font-mono text-[0.65rem] text-muted">
-          {rows.length} projects · every number has a README
-        </span>
-      </div>
-      <ul className="divide-y divide-hairline">
-        {rows.map((study, i) => (
-          <motion.li
-            key={study.slug}
-            initial={reduceMotion ? false : { opacity: 0, x: 12 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-10% 0px' }}
-            transition={{ duration: 0.5, ease: EASE_OUT, delay: 0.2 + i * 0.07 }}
+    <ul className="grid grid-cols-2 gap-px border border-hairline bg-hairline sm:grid-cols-4 lg:grid-cols-7">
+      {site.caseStudies.map((study, i) => (
+        <motion.li
+          key={study.slug}
+          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-10% 0px' }}
+          transition={{ duration: 0.5, ease: EASE_OUT, delay: i * 0.06 }}
+          className="bg-surface"
+        >
+          <Link
+            href={`/work/${study.slug}`}
+            data-cursor="open"
+            className="group flex h-full flex-col gap-3 p-4 transition-colors hover:bg-surface-2"
           >
-            <Link
-              href={`/work/${study.slug}`}
-              className="group grid grid-cols-[1.25rem_1fr_auto] items-center gap-4 px-5 py-3 transition-colors hover:bg-surface-2"
-            >
+            <span className="flex items-center justify-between">
               <ProjectMark slug={study.slug} className="h-5 w-5" />
-              <span className="min-w-0">
-                <span className="block font-mono text-xs text-text transition-colors group-hover:text-accent">
-                  {study.name}
-                </span>
-                <span className="block truncate font-mono text-[0.65rem] text-muted">
-                  {study.headline.label}
-                </span>
+              <span
+                aria-hidden
+                className="h-1 w-4 opacity-0 transition-opacity group-hover:opacity-100"
+                style={{ background: projectColor(study.slug) }}
+              />
+            </span>
+            <span className="font-display text-xl font-bold tracking-tight text-text">
+              {study.headline.figure}
+            </span>
+            <span className="mt-auto">
+              <span className="block font-mono text-[0.7rem] text-text">{study.name}</span>
+              <span className="mt-0.5 line-clamp-2 block font-mono text-[0.62rem] leading-snug text-muted">
+                {study.headline.label}
               </span>
-              <span className="font-display text-lg font-bold tracking-tight text-text">
-                {study.headline.figure}
-              </span>
-            </Link>
-          </motion.li>
-        ))}
-      </ul>
-      <div className="flex items-center gap-2 border-t border-hairline px-5 py-3 font-mono text-[0.65rem] text-muted">
-        <span className="text-accent">$</span>
-        <span>open a row for the method and its limits</span>
-        {!reduceMotion && (
-          <span aria-hidden className="ml-0.5 inline-block h-3 w-1.5 animate-pulse bg-accent" />
-        )}
-      </div>
-    </div>
+            </span>
+          </Link>
+        </motion.li>
+      ))}
+    </ul>
   );
 }

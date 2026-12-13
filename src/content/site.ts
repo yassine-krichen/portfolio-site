@@ -99,6 +99,7 @@ export type Education = {
 
 export type Credential = {
   name: string;
+  logo?: OrgLogoKey;
   /** issuer, or the context for an honor */
   issuer: string;
   date?: string;
@@ -108,6 +109,7 @@ export type Credential = {
 
 export type CredentialGroup = {
   label: string;
+  logo?: OrgLogoKey;
   kind: 'certification' | 'honor';
   items: Credential[];
 };
@@ -495,6 +497,7 @@ const education: Education[] = [
 const credentialGroups: CredentialGroup[] = [
   {
     label: 'NVIDIA Deep Learning Institute',
+    logo: 'nvidia',
     kind: 'certification',
     items: [
       {
@@ -513,6 +516,7 @@ const credentialGroups: CredentialGroup[] = [
   },
   {
     label: 'Anthropic Academy',
+    logo: 'claude',
     kind: 'certification',
     items: [
       {
@@ -547,16 +551,19 @@ const credentialGroups: CredentialGroup[] = [
     items: [
       {
         name: 'Valedictorian, ISET Charguia',
+        logo: 'iset',
         issuer: 'Ranked 1st in all three years, GPA 17.3/20',
         date: '2022 – 2025',
       },
       {
         name: 'Best Capstone Project 2025',
+        logo: 'iset',
         issuer: 'ISET Charguia, for TickIT, with Talel Turki',
         date: 'Jul 2025',
       },
       {
         name: 'Webmaster, IEEE AINS 4.0 organizing committee',
+        logo: 'ieee',
         issuer: 'Listed on the committee page',
         date: 'Sep 2025 – Jun 2026',
         href: 'https://www.ai-national-summit.tech/organization-communittee',

@@ -1,11 +1,14 @@
 import { Container } from '@/components/layout/container';
+import { OrgLogo } from '@/components/ui/org-logo';
 import { Reveal } from '@/components/ui/reveal';
 import { SectionLabel } from '@/components/ui/section-label';
 import { site, type Credential } from '@/content/site';
 
 function CredentialRow({ item }: { item: Credential }) {
   const body = (
-    <>
+    <span className="flex items-start gap-3">
+      {item.logo && <OrgLogo logo={item.logo} size="sm" />}
+      <span>
       <span className="block font-body text-base text-text transition-colors group-hover/row:text-accent">
         {item.name}
       </span>
@@ -13,7 +16,8 @@ function CredentialRow({ item }: { item: Credential }) {
         {item.issuer}
         {item.date ? `, ${item.date}` : ''}
       </span>
-    </>
+      </span>
+    </span>
   );
 
   if (!item.href) {
@@ -58,7 +62,8 @@ export function Credentials() {
               delay={i * 0.1}
               className="bg-surface p-7 md:p-8"
             >
-              <h3 className="font-mono text-xs tracking-widest text-accent">
+              <h3 className="flex items-center gap-3 font-mono text-xs tracking-widest text-accent">
+                {group.logo && <OrgLogo logo={group.logo} size="sm" />}
                 {group.label}
               </h3>
               <ul className="mt-4 divide-y divide-hairline">
