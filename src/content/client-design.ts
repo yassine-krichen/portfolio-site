@@ -50,7 +50,7 @@ const DN = { night: '#0e0e10', gold: '#d4af37', light: '#f9e076', deep: '#b39429
 const JDN = { stone900: '#1c1917', stone800: '#292524', stone300: '#d6d3d1', stone50: '#fafaf9', white: '#ffffff' };
 
 export const clientDesign: Record<string, ClientDesign> = {
-  'Vehicle inspection app': {
+  'vehicle-inspection-app': {
     palette: [
       { name: 'slate-50', hex: VI.bg },
       { name: 'slate-900', hex: VI.ink },
@@ -103,7 +103,7 @@ export const clientDesign: Record<string, ClientDesign> = {
       { kind: 'text', x: 989, y: 642, w: 260, h: 40, fill: '#cbd5e1' },
     ],
   },
-  'Day & Night Event Hall': {
+  'day-night-event-hall': {
     palette: [
       { name: 'night', hex: DN.night },
       { name: 'gold', hex: DN.gold },
@@ -132,7 +132,7 @@ export const clientDesign: Record<string, ClientDesign> = {
       { kind: 'text', x: 607, y: 546, w: 347, h: 9, fill: '#e5e5e5' },
     ],
   },
-  'JDN Roofing': {
+  'jdn-roofing': {
     palette: [
       { name: 'stone-900', hex: JDN.stone900 },
       { name: 'stone-800', hex: JDN.stone800 },

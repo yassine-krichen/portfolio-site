@@ -68,7 +68,16 @@ export type CaseStudy = {
 };
 
 export type ClientDelivery = {
+  slug: string;
   name: string;
+  /** from the repository's commit history */
+  period: string;
+  /** what the client needed, in one paragraph */
+  brief: string;
+  /** what shipped, from the project README */
+  built: string[];
+  /** the limits this one was built under, said plainly */
+  constraints: string;
   /** what the client is, shown above the name */
   client: string;
   /** screenshot of the live site in /public/shots */
@@ -375,7 +384,20 @@ const caseStudies: CaseStudy[] = [
 
 const clientDeliveries: ClientDelivery[] = [
   {
+    slug: 'vehicle-inspection-app',
     name: 'Vehicle inspection app',
+    period: 'Dec 2025 – 2026',
+    brief:
+      'Paper inspection forms get lost, are hard to read and cannot be sent to the customer. The shop needed the same checklist on a tablet, a way to show the customer what was found, and invoices built from the same data.',
+    built: [
+      'A 31-item checklist in four categories, each with a green, yellow, red or N/A status, a measurement and notes, plus a four-corner tire tread grid.',
+      'Draft and complete workflow, and a report view that counts critical, caution and passed items.',
+      'Public report links the owner can switch off or rotate, which kills the old URL at once.',
+      'An invoice builder with free-form sections, tax and auto-numbering by a database trigger, and A4 PDF export for reports and invoices.',
+      'Row ownership enforced by Postgres row-level security, not only by the app.',
+    ],
+    constraints:
+      'One shop, one developer and a small budget kept the scope tight: server actions instead of a separate API layer, and one brand across the screens and the PDFs.',
     client: 'Auto repair shop',
     shot: '/shots/vehicle-inspection.webp',
     host: 'vehicle-inspection-app.vercel.app',
@@ -388,7 +410,18 @@ const clientDeliveries: ClientDelivery[] = [
     ],
   },
   {
+    slug: 'day-night-event-hall',
     name: 'Day & Night Event Hall',
+    period: 'May – Jul 2025',
+    brief:
+      'The hall needed a place to show the room, answer the first questions a couple or party planner asks (where, how big, what does it look like) and push them to call or email.',
+    built: [
+      'Four pages: home, about, a 12-image gallery with a lightbox, and contact with an embedded map.',
+      'A dark, gold-accented look with Playfair Display headings, a preloader, parallax and reusable Framer Motion reveals.',
+      'Directions links for Google and Apple Maps, and a floating "Book Now" button on every page.',
+    ],
+    constraints:
+      'A short timeline and a small budget: started from a v0 scaffold and shipped in about eight weeks. Booking happens by phone and email, so the site has no backend to maintain.',
     client: 'Event venue, Staten Island NY',
     shot: '/shots/day-night-event-hall.webp',
     host: 'day-night-event-hall.vercel.app',
@@ -398,7 +431,18 @@ const clientDeliveries: ClientDelivery[] = [
     links: [{ kind: 'live', href: 'https://day-night-event-hall.vercel.app/' }],
   },
   {
+    slug: 'jdn-roofing',
     name: 'JDN Roofing',
+    period: 'Aug 2025 – Sep 2026',
+    brief:
+      'A family roofing company needed one place to present its services, past work, supplier brands and reviews, and to turn visitors into estimate requests.',
+    built: [
+      'A single-page site with a background-video hero, eight service cards, a project showcase and eight supplier brands.',
+      'A reviews section and a gallery page with photos and video.',
+      'An estimate form that posts to a hosted form service and handles rejection, network failure and success separately.',
+    ],
+    constraints:
+      'Content came from the client and changed along the way: new videos, a removed state reference, an adjusted stat. I kept it static and easy to edit, so each request was a small change rather than a rebuild.',
     client: 'Family roofing contractor',
     shot: '/shots/jdn-roofing.webp',
     host: 'jdn-roofing.com',
@@ -739,6 +783,9 @@ export const hasLink = (url: string): boolean =>
 /** "https://github.com/x" -> "github.com/x" for display. */
 export const displayUrl = (url: string): string =>
   url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+
+export const getClientDelivery = (slug: string): ClientDelivery | undefined =>
+  site.clientDeliveries.find((client) => client.slug === slug);
 
 export const getCaseStudy = (slug: string): CaseStudy | undefined =>
   site.caseStudies.find((study) => study.slug === slug);
