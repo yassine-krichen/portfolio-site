@@ -22,7 +22,7 @@ export function Hero() {
     target: ref,
     offset: ['start start', 'end start'],
   });
-  // Parallax: the log panel drifts slower than the page and fades out.
+  // Parallax: the portrait drifts slower than the page and fades out.
   const panelY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
   const panelOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
@@ -32,8 +32,29 @@ export function Hero() {
       id="top"
       className="relative flex min-h-svh items-center overflow-hidden border-b border-hairline"
     >
-      <Container className="relative grid items-center gap-16 py-28 lg:grid-cols-12">
-        <div className="lg:col-span-7">
+      {/* Portrait sits behind the text on the right and fades into the page. */}
+      <motion.div
+        style={reduceMotion ? undefined : { y: panelY, opacity: panelOpacity }}
+        className="absolute inset-y-0 right-0 hidden w-[min(46vw,72svh)] items-center lg:flex"
+      >
+        <div
+          className="w-full"
+          style={{
+            maskImage:
+              'radial-gradient(ellipse 62% 58% at 52% 46%, black 40%, transparent 92%)',
+            WebkitMaskImage:
+              'radial-gradient(ellipse 62% 58% at 52% 46%, black 40%, transparent 92%)',
+          }}
+        >
+          <AsciiPortrait />
+        </div>
+        <p className="pointer-events-none absolute bottom-8 right-8 font-mono text-[0.65rem] tracking-widest text-muted uppercase">
+          ~/portrait.txt · move your cursor over it
+        </p>
+      </motion.div>
+
+      <Container className="pointer-events-none relative grid items-center gap-16 py-28 lg:grid-cols-12">
+        <div className="pointer-events-auto lg:col-span-7">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -114,18 +135,6 @@ export function Hero() {
         </motion.div>
         </div>
 
-        <motion.div
-          style={reduceMotion ? undefined : { y: panelY, opacity: panelOpacity }}
-          className="hidden lg:col-span-5 lg:block"
-        >
-          <figure className="border border-hairline bg-surface/40">
-            <AsciiPortrait />
-            <figcaption className="flex items-center justify-between border-t border-hairline px-4 py-2.5 font-mono text-[0.65rem] tracking-widest text-muted uppercase">
-              <span>~/portrait.txt</span>
-              <span>move your cursor over it</span>
-            </figcaption>
-          </figure>
-        </motion.div>
       </Container>
     </section>
   );

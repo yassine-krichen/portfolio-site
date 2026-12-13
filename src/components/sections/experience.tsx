@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { CSSProperties } from 'react';
 
 import { Container } from '@/components/layout/container';
 import { OrgLogo } from '@/components/ui/org-logo';
@@ -65,7 +66,10 @@ export function Experience() {
                       {job.summary}
                     </p>
 
-                    <dl className="mt-8 grid grid-cols-2 gap-px border border-hairline bg-hairline sm:grid-cols-4">
+                    <dl
+                      className="mt-8 grid grid-cols-2 gap-px border border-hairline bg-hairline sm:grid-cols-[repeat(var(--n),minmax(0,1fr))] [&>div:last-child:nth-child(odd)]:col-span-2 sm:[&>div:last-child:nth-child(odd)]:col-span-1"
+                      style={{ '--n': job.highlights.length } as CSSProperties}
+                    >
                       {job.highlights.map((item) => (
                         <div key={item.label} className="flex flex-col-reverse justify-end bg-surface p-4">
                           <dt className="mt-2 font-mono text-[0.7rem] leading-snug text-muted">

@@ -2,36 +2,45 @@
 
 Only the quantized grid is written to the repo; the photo never ships.
 Usage: python scripts/portrait-to-ascii.py <photo> <out.ts>
+
+Brightness alone draws dark hair and a dark coat as empty space, so each cell
+mixes luminance with local edge strength: textured dark areas still get glyphs.
 """
 import sys
 
 from PIL import Image, ImageFilter, ImageOps
 
-COLS = 64
+COLS = 96
 LEVELS = 10  # index into the glyph ramp in the component
 CHAR_ASPECT = 0.55  # monospace cell width / height
+EDGE_WEIGHT = 0.22
 
 
 def main(src: str, out: str) -> None:
-    im = Image.open(src).convert('L')
-    im = im.crop((170, 80, 790, 860))
+    gray = Image.open(src).convert('L')
+    # Half equalized (dark hair and coat get texture), half plain contrast (face stays readable).
+    im = Image.blend(ImageOps.autocontrast(gray, cutoff=1), ImageOps.equalize(gray), 0.5)
     w, h = im.size
     rows = round(COLS * h / w * CHAR_ASPECT)
-    im = ImageOps.autocontrast(im, cutoff=2)
-    im = im.filter(ImageFilter.UnsharpMask(radius=3, percent=120))
-    small = im.resize((COLS, rows), Image.LANCZOS)
+
+    lum = im.resize((COLS, rows), Image.LANCZOS)
+    edges = im.filter(ImageFilter.GaussianBlur(2)).filter(ImageFilter.FIND_EDGES)
+    edges = ImageOps.autocontrast(edges.resize((COLS, rows), Image.BOX), cutoff=2)
 
     lines = []
     for y in range(rows):
         line = []
         for x in range(COLS):
-            v = small.getpixel((x, y)) / 255
-            # Fade the busy street background toward the edges.
-            dx = (x - COLS * 0.55) / (COLS * 0.55)
-            dy = (y - rows * 0.5) / (rows * 0.62)
-            falloff = max(0.0, 1 - max(0.0, (dx * dx + dy * dy) ** 0.5 - 0.55) * 2.2)
-            level = min(LEVELS - 1, int((v * falloff) ** 0.8 * LEVELS))
-            line.append(str(level))
+            v = lum.getpixel((x, y)) / 255
+            e = edges.getpixel((x, y)) / 255
+            # The subject sits center-left; dim the street toward the right and edges.
+            dx = (x - COLS * 0.48) / (COLS * 0.6)
+            dy = (y - rows * 0.5) / (rows * 0.7)
+            focus = max(0.4, 1 - max(0.0, (dx * dx + dy * dy) ** 0.5 - 0.6))
+            # The bright sky strip at the top would otherwise be the loudest area.
+            focus *= min(1.0, 0.35 + y / (rows * 0.18))
+            value = min(1.0, (v * (1 - EDGE_WEIGHT) + e * EDGE_WEIGHT * 1.2) * focus)
+            line.append(str(min(LEVELS - 1, int(value ** 0.85 * LEVELS))))
         lines.append(''.join(line))
 
     body = ',\n'.join(f"  '{l}'" for l in lines)

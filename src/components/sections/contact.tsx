@@ -42,15 +42,15 @@ export function Contact() {
                     {...(!isEmail && live
                       ? { target: '_blank', rel: 'noopener noreferrer' }
                       : {})}
-                    className="group flex items-center justify-between bg-surface p-6 transition-colors duration-300 hover:bg-surface-2"
+                    className="group flex h-full items-start justify-between bg-surface p-6 transition-colors duration-300 hover:bg-surface-2"
                   >
-                    <span className="flex min-w-0 items-center gap-4">
+                    <span className="flex min-w-0 flex-col items-start gap-4">
                     <OrgLogo logo={link.logo} />
                     <span className="min-w-0">
                       <span className="block font-mono text-xs tracking-widest text-muted uppercase">
                         {link.label}
                       </span>
-                      <span className="mt-1 block font-body text-base break-words text-text">
+                      <span className="mt-1 block font-body text-sm break-words text-text xl:text-base">
                         {link.value}
                       </span>
                     </span>

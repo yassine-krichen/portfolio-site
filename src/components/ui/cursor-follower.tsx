@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 const INTERACTIVE = 'a, button, [role="button"], input, textarea, select, canvas';
 
 /**
- * A square outline that trails the native cursor and opens up over anything
+ * A hexagon outline that trails the native cursor and opens up over anything
  * clickable. The native cursor stays visible; this only adds. Off for touch
  * devices and reduced motion.
  */
@@ -47,7 +47,7 @@ export function CursorFollower() {
 
   if (!enabled) return null;
 
-  const size = hovering ? 40 : 18;
+  const size = hovering ? 44 : 22;
   return (
     <motion.div
       aria-hidden
@@ -61,11 +61,20 @@ export function CursorFollower() {
           marginLeft: -size / 2,
           marginTop: -size / 2,
           opacity: visible ? 1 : 0,
-          rotate: hovering ? 45 : 0,
+          rotate: hovering ? 90 : 0,
         }}
         transition={{ type: 'spring', stiffness: 400, damping: 28 }}
-        className="border border-white"
-      />
+      >
+        <svg viewBox="0 0 100 100" className="h-full w-full overflow-visible">
+          <polygon
+            points="50,2 92,26 92,74 50,98 8,74 8,26"
+            fill="none"
+            stroke="white"
+            strokeWidth="1.25"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+      </motion.div>
     </motion.div>
   );
 }
