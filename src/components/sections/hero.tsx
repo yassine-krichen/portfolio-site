@@ -13,7 +13,7 @@ import { SplitText } from '@/components/ui/split-text';
 import { EASE_OUT } from '@/lib/motion';
 import { site } from '@/content/site';
 
-import { MeasurementLog } from './measurement-log';
+import { AsciiPortrait } from '@/components/ui/ascii-portrait';
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -118,7 +118,13 @@ export function Hero() {
           style={reduceMotion ? undefined : { y: panelY, opacity: panelOpacity }}
           className="hidden lg:col-span-5 lg:block"
         >
-          <MeasurementLog />
+          <figure className="border border-hairline bg-surface/40">
+            <AsciiPortrait />
+            <figcaption className="flex items-center justify-between border-t border-hairline px-4 py-2.5 font-mono text-[0.65rem] tracking-widest text-muted uppercase">
+              <span>~/portrait.txt</span>
+              <span>move your cursor over it</span>
+            </figcaption>
+          </figure>
         </motion.div>
       </Container>
     </section>

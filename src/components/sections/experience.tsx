@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { Container } from '@/components/layout/container';
+import { OrgLogo } from '@/components/ui/org-logo';
 import { ProjectLinks } from '@/components/ui/project-links';
 import { Reveal } from '@/components/ui/reveal';
 import { SectionLabel } from '@/components/ui/section-label';
@@ -36,9 +37,14 @@ export function Experience() {
                     <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-text">
                       {job.role}
                     </h3>
-                    <p className="mt-1 font-body text-base text-text">
-                      {job.company}
-                    </p>
+                    <div className="mt-3 flex items-center gap-3">
+                      <span className="flex gap-1.5">
+                        {job.logos.map((logo) => (
+                          <OrgLogo key={logo} logo={logo} size="sm" />
+                        ))}
+                      </span>
+                      <p className="font-body text-base text-text">{job.company}</p>
+                    </div>
                     <p className="mt-1 font-mono text-xs text-muted">
                       {job.location}
                     </p>

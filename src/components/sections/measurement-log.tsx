@@ -8,7 +8,7 @@ import { EASE_OUT } from '@/lib/motion';
 import { site } from '@/content/site';
 
 /**
- * Hero key art: every case study's headline number as an eval log. It says
+ * Index of every case study's headline number as an eval log. It says
  * "measured" by showing the measurements instead of decorating around them.
  */
 export function MeasurementLog() {
@@ -30,8 +30,9 @@ export function MeasurementLog() {
           <motion.li
             key={study.slug}
             initial={reduceMotion ? false : { opacity: 0, x: 12 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, ease: EASE_OUT, delay: 1.2 + i * 0.09 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-10% 0px' }}
+            transition={{ duration: 0.5, ease: EASE_OUT, delay: 0.2 + i * 0.07 }}
           >
             <Link
               href={`/work/${study.slug}`}

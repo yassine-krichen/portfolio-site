@@ -1,13 +1,14 @@
 import { Container } from '@/components/layout/container';
 import { Reveal } from '@/components/ui/reveal';
+import { OrgLogo, type OrgLogoKey } from '@/components/ui/org-logo';
 import { SectionLabel } from '@/components/ui/section-label';
 import { SplitText } from '@/components/ui/split-text';
 import { site, hasLink, displayUrl } from '@/content/site';
 
-const socialLinks = [
-  { label: 'Email', value: site.email, href: `mailto:${site.email}` },
-  { label: 'LinkedIn', value: displayUrl(site.linkedin), href: site.linkedin },
-  { label: 'GitHub', value: displayUrl(site.github), href: site.github },
+const socialLinks: { label: string; logo: OrgLogoKey; value: string; href: string }[] = [
+  { label: 'Email', logo: 'email', value: site.email, href: `mailto:${site.email}` },
+  { label: 'LinkedIn', logo: 'linkedin', value: displayUrl(site.linkedin), href: site.linkedin },
+  { label: 'GitHub', logo: 'github', value: displayUrl(site.github), href: site.github },
 ];
 
 export function Contact() {
@@ -43,6 +44,8 @@ export function Contact() {
                       : {})}
                     className="group flex items-center justify-between bg-surface p-6 transition-colors duration-300 hover:bg-surface-2"
                   >
+                    <span className="flex min-w-0 items-center gap-4">
+                    <OrgLogo logo={link.logo} />
                     <span className="min-w-0">
                       <span className="block font-mono text-xs tracking-widest text-muted uppercase">
                         {link.label}
@@ -50,6 +53,7 @@ export function Contact() {
                       <span className="mt-1 block font-body text-base break-words text-text">
                         {link.value}
                       </span>
+                    </span>
                     </span>
                     <span aria-hidden className="ml-3 shrink-0 text-muted transition-colors group-hover:text-accent">
                       ↗

@@ -4,6 +4,7 @@ import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
 import { site, SITE_URL } from '@/content/site';
 import { PersonJsonLd } from '@/components/seo/person-jsonld';
 import './globals.css';
+import { CursorFollower } from '@/components/ui/cursor-follower';
 
 const spaceGrotesk = Space_Grotesk({
   variable: '--font-space-grotesk',
@@ -79,6 +80,7 @@ export default function RootLayout({
       <body>
         <PersonJsonLd />
         {children}
+        <CursorFollower />
       </body>
     </html>
   );

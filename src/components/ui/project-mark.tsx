@@ -1,5 +1,7 @@
+import { projectColor } from '@/content/project-identity';
+
 /**
- * One geometric mark per project. Two colors only (text + accent), square
+ * One geometric mark per project. Two colors only (text + the project's own color), square
  * corners like the rest of the site, and shapes large enough to read at 16 px.
  */
 
@@ -10,9 +12,9 @@ type ProjectMarkProps = {
 };
 
 const TEXT = 'var(--color-text)';
-const ACCENT = 'var(--color-accent)';
 
 function MarkShapes({ slug }: { slug: string }) {
+  const ACCENT = projectColor(slug);
   switch (slug) {
     // Two profiles overlapping: the match is the shared square.
     case 'adequia':

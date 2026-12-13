@@ -6,6 +6,8 @@
  * that is not traceable to one of them.
  */
 
+import type { OrgLogoKey } from '@/components/ui/org-logo';
+
 export const SITE_URL = 'https://yassinekrichen.vercel.app';
 
 export type Service = {
@@ -74,6 +76,7 @@ export type ClientDelivery = {
 
 export type Experience = {
   company: string;
+  logos: OrgLogoKey[];
   role: string;
   period: string;
   location: string;
@@ -88,6 +91,7 @@ export type Experience = {
 
 export type Education = {
   institution: string;
+  logo: OrgLogoKey;
   program: string;
   period: string;
   note?: string;
@@ -391,6 +395,7 @@ const clientDeliveries: ClientDelivery[] = [
 const experience: Experience[] = [
   {
     company: 'ST2i',
+    logos: ['st2i'],
     role: 'AI Engineer Intern',
     period: 'Jul – Aug 2026',
     location: 'Tunis, Tunisia',
@@ -413,6 +418,7 @@ const experience: Experience[] = [
   },
   {
     company: 'Sofrecom Tunisie (Orange Group)',
+    logos: ['sofrecom', 'orange'],
     role: 'Software Engineer Intern',
     period: 'Feb – Jun 2025',
     location: 'Tunis, Tunisia',
@@ -433,6 +439,7 @@ const experience: Experience[] = [
   },
   {
     company: 'TouchDown Apps by Cappsule',
+    logos: ['touchdown'],
     role: 'Full Stack Developer Intern',
     period: 'Jan – Feb 2024',
     location: 'Tunis, Tunisia',
@@ -451,6 +458,7 @@ const experience: Experience[] = [
   },
   {
     company: 'AHEADIT Group',
+    logos: ['aheadit'],
     role: 'Full Stack Developer Intern',
     period: 'Jan – Feb 2023',
     location: 'Tunis, Tunisia',
@@ -470,11 +478,13 @@ const experience: Experience[] = [
 
 const education: Education[] = [
   {
+    logo: 'insat',
     institution: 'INSAT, National Institute of Applied Science and Technology',
     program: 'Engineering Degree in Software Engineering',
     period: 'Sep 2025 – Jun 2028 (expected)',
   },
   {
+    logo: 'iset',
     institution: 'ISET Charguia, Higher Institute of Technological Studies',
     program: 'B.Sc. Information Systems Development',
     period: 'Sep 2022 – Jul 2025',

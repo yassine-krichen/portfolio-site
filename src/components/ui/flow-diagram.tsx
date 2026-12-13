@@ -13,6 +13,7 @@ import { EASE_OUT } from '@/lib/motion';
 
 type FlowDiagramProps = {
   steps: FlowStep[];
+  color: string;
 };
 
 /**
@@ -20,7 +21,7 @@ type FlowDiagramProps = {
  * diagram scrolls through the viewport, so reading position and data flow
  * move together. Horizontal on large screens, vertical below.
  */
-export function FlowDiagram({ steps }: FlowDiagramProps) {
+export function FlowDiagram({ steps, color }: FlowDiagramProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -35,15 +36,15 @@ export function FlowDiagram({ steps }: FlowDiagramProps) {
       <div aria-hidden className="absolute bottom-0 left-[0.6875rem] top-0 w-px bg-hairline lg:hidden" />
       <motion.div
         aria-hidden
-        style={reduceMotion ? undefined : { scaleY: fill }}
-        className="absolute bottom-0 left-[0.6875rem] top-0 w-px origin-top bg-accent lg:hidden"
+        style={reduceMotion ? { background: color } : { scaleY: fill, background: color }}
+        className="absolute bottom-0 left-[0.6875rem] top-0 w-px origin-top lg:hidden"
       />
       {/* horizontal rail (lg and up) */}
       <div aria-hidden className="absolute left-0 right-0 top-[0.6875rem] hidden h-px bg-hairline lg:block" />
       <motion.div
         aria-hidden
-        style={reduceMotion ? undefined : { scaleX: fill }}
-        className="absolute left-0 right-0 top-[0.6875rem] hidden h-px origin-left bg-accent lg:block"
+        style={reduceMotion ? { background: color } : { scaleX: fill, background: color }}
+        className="absolute left-0 right-0 top-[0.6875rem] hidden h-px origin-left lg:block"
       />
 
       <ol
@@ -61,10 +62,9 @@ export function FlowDiagram({ steps }: FlowDiagramProps) {
           >
             <span
               aria-hidden
+              style={step.gate ? { background: color, borderColor: color } : undefined}
               className={`flex h-[1.375rem] w-[1.375rem] shrink-0 items-center justify-center border font-mono text-[0.6rem] ${
-                step.gate
-                  ? 'border-accent bg-accent text-accent-ink'
-                  : 'border-hairline bg-bg text-muted'
+                step.gate ? 'text-accent-ink' : 'border-hairline bg-bg text-muted'
               }`}
             >
               {String(i + 1).padStart(2, '0')}

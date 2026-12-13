@@ -5,13 +5,16 @@ import { notFound } from 'next/navigation';
 import { Container } from '@/components/layout/container';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { SiteHeader } from '@/components/layout/site-header';
+import { ArchitectureDiagram } from '@/components/ui/architecture-diagram';
 import { FlowDiagram } from '@/components/ui/flow-diagram';
 import { ProjectCover } from '@/components/ui/project-cover';
 import { ProjectLinks } from '@/components/ui/project-links';
 import { ScrollProgress } from '@/components/ui/scroll-progress';
 import { Reveal } from '@/components/ui/reveal';
 import { SectionLabel } from '@/components/ui/section-label';
+import { projectArchitecture } from '@/content/project-architecture';
 import { projectFlows } from '@/content/project-flows';
+import { projectColor } from '@/content/project-identity';
 import { getCaseStudy, site } from '@/content/site';
 
 type CaseStudyPageProps = {
@@ -68,6 +71,8 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   if (!study) notFound();
 
   const flow = projectFlows[study.slug];
+  const color = projectColor(study.slug);
+  const architecture = projectArchitecture[study.slug] ?? [];
   const index = site.caseStudies.findIndex((item) => item.slug === slug);
   const count = site.caseStudies.length;
   const previous = site.caseStudies[(index - 1 + count) % count];
@@ -122,14 +127,38 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                   <SectionLabel>./how-it-works</SectionLabel>
                 </h2>
                 <div className="mt-10">
-                  <FlowDiagram steps={flow} />
+                  <FlowDiagram steps={flow} color={color} />
                 </div>
                 {flow.some((step) => step.gate) && (
                 <p className="mt-8 font-mono text-[0.7rem] text-muted">
-                  <span aria-hidden className="mr-2 inline-block h-2 w-2 bg-accent align-middle" />
+                  <span aria-hidden className="mr-2 inline-block h-2 w-2 align-middle" style={{ background: color }} />
                   filled step = a human or a hard guard decides
                 </p>
                 )}
+              </Container>
+            </section>
+          )}
+
+          {architecture.length > 0 && (
+            <section
+              aria-labelledby="architecture-heading"
+              className="border-b border-hairline py-16 md:py-20"
+            >
+              <Container>
+                <h2 id="architecture-heading">
+                  <SectionLabel>./architecture</SectionLabel>
+                </h2>
+                <div className="mt-10 grid gap-8">
+                  {architecture.map((diagram) => (
+                    <Reveal key={diagram.title} variant="fade-up">
+                      <ArchitectureDiagram
+                        title={diagram.title}
+                        source={diagram.source}
+                        color={color}
+                      />
+                    </Reveal>
+                  ))}
+                </div>
               </Container>
             </section>
           )}

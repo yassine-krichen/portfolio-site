@@ -1,5 +1,6 @@
 import { Container } from '@/components/layout/container';
 import { Reveal } from '@/components/ui/reveal';
+import { OrgLogo } from '@/components/ui/org-logo';
 import { SectionLabel } from '@/components/ui/section-label';
 import { site } from '@/content/site';
 
@@ -43,9 +44,12 @@ export function About() {
             <li key={school.institution} className="border-b border-hairline">
               <Reveal variant="fade">
                 <div className="grid gap-2 py-6 md:grid-cols-12 md:gap-8">
-                  <p className="font-display text-lg font-semibold tracking-tight text-text md:col-span-5">
-                    {school.institution}
-                  </p>
+                  <div className="flex items-start gap-4 md:col-span-5">
+                    <OrgLogo logo={school.logo} />
+                    <p className="font-display text-lg font-semibold tracking-tight text-text">
+                      {school.institution}
+                    </p>
+                  </div>
                   <div className="md:col-span-4">
                     <p className="font-body text-base text-text">
                       {school.program}
