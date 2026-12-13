@@ -1,8 +1,21 @@
 import { site, SITE_URL, hasLink } from '@/content/site';
 
+const alumniOf = [
+  {
+    '@type': 'CollegeOrUniversity',
+    name: 'INSAT, National Institute of Applied Science and Technology',
+    address: { '@type': 'PostalAddress', addressLocality: 'Tunis', addressCountry: 'TN' },
+  },
+  {
+    '@type': 'CollegeOrUniversity',
+    name: 'ISET Charguia, Higher Institute of Technological Studies',
+    address: { '@type': 'PostalAddress', addressLocality: 'Tunis', addressCountry: 'TN' },
+  },
+];
+
 /**
  * Person structured data (schema.org) for rich results + entity recognition.
- * Server component — emitted in the initial HTML, no client JS.
+ * Server component, emitted in the initial HTML with no client JS.
  */
 export function PersonJsonLd() {
   const sameAs = [site.linkedin, site.github].filter(hasLink);
@@ -15,15 +28,25 @@ export function PersonJsonLd() {
     description: site.description,
     url: SITE_URL,
     email: `mailto:${site.email}`,
-    knowsAbout: site.stack.map((s) => s.name),
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Tunis',
+      addressCountry: 'TN',
+    },
+    alumniOf,
+    knowsAbout: site.stack.flatMap((group) =>
+      group.items.map((item) => item.name),
+    ),
     ...(sameAs.length > 0 ? { sameAs } : {}),
   };
 
   return (
     <script
       type="application/ld+json"
-      // JSON.stringify output is safe; no user input is interpolated.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      // `<` is escaped so no string in the payload can close the script tag.
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(data).replace(/</g, '\\u003c'),
+      }}
     />
   );
 }

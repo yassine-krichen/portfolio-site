@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 
 import { site } from '@/content/site';
 
-export const alt = `${site.name} — ${site.role}`;
+export const alt = `${site.name}, ${site.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -34,7 +34,7 @@ export default function OpengraphImage() {
           <div
             style={{ color: MUTED, fontSize: 26, letterSpacing: 2 }}
           >
-            status: available for new projects
+            {`status: ${site.availability.toLowerCase()}`}
           </div>
         </div>
 
@@ -66,7 +66,7 @@ export default function OpengraphImage() {
             color: MUTED,
           }}
         >
-          <div>Next.js · NestJS · FastAPI · TypeScript</div>
+          <div>{site.ogLine}</div>
           <div>{site.email}</div>
         </div>
       </div>

@@ -25,14 +25,18 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: site.metaTitle,
+  title: { default: site.metaTitle, template: `%s | ${site.name}` },
   description: site.description,
   alternates: { canonical: '/' },
   keywords: [
     'Yassine Krichen',
+    'AI Engineer',
     'Full-Stack Engineer',
+    'Agentic RAG',
+    'LangGraph',
+    'LLM pipelines',
+    'MCP',
     'Next.js',
-    'NestJS',
     'FastAPI',
     'TypeScript',
     'Freelance Software Engineer',

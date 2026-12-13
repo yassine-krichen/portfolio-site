@@ -1,22 +1,28 @@
 import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { Hero } from '@/components/sections/hero';
+import { Work } from '@/components/sections/work';
+import { Experience } from '@/components/sections/experience';
 import { About } from '@/components/sections/about';
-import { Services } from '@/components/sections/services';
 import { Stack } from '@/components/sections/stack';
-import { Projects } from '@/components/sections/projects';
+import { Credentials } from '@/components/sections/credentials';
+import { Services } from '@/components/sections/services';
+import { Recommendations } from '@/components/sections/recommendations';
 import { Contact } from '@/components/sections/contact';
 
 export default function Home() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="main">
         <Hero />
+        <Work />
+        <Experience />
         <About />
-        <Services />
         <Stack />
-        <Projects />
+        <Credentials />
+        <Services />
+        <Recommendations />
         <Contact />
       </main>
       <SiteFooter />

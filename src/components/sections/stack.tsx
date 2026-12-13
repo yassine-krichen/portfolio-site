@@ -13,39 +13,61 @@ export function Stack() {
           <SectionLabel>stack//</SectionLabel>
         </Reveal>
 
-        {/* stats — numbers tick up on entry */}
-        <div className="mt-10 grid grid-cols-2 gap-px border border-hairline bg-hairline md:grid-cols-4">
+        {/* stats: every number is countable from the CV, the repos or the credentials below */}
+        <dl className="mt-10 grid grid-cols-2 gap-px border border-hairline bg-hairline md:grid-cols-4">
           {site.stats.map((stat) => (
-            <div key={stat.label} className="bg-surface p-7 md:p-8">
-              <div className="font-display text-5xl font-bold tracking-tight text-text md:text-6xl">
-                <Counter value={stat.value} suffix={stat.suffix} />
-              </div>
-              <div className="mt-3 font-mono text-xs tracking-widest text-muted uppercase">
+            <div
+              key={stat.label}
+              className="flex flex-col-reverse justify-end bg-surface p-7 md:p-8"
+            >
+              <dt className="mt-3 font-mono text-xs tracking-widest text-muted uppercase">
                 {stat.label}
-              </div>
+              </dt>
+              <dd className="font-display text-5xl font-bold tracking-tight text-text md:text-6xl">
+                <Counter value={stat.value} suffix={stat.suffix} />
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
 
-        {/* logo row — recognizable marks, no labels */}
-        <ul className="mt-px grid grid-cols-3 gap-px border-x border-b border-hairline bg-hairline sm:grid-cols-3 md:grid-cols-9">
-          {site.stack.map((item, i) => (
+        {/* the CV's skills, grouped; icons are decorative, names are always text */}
+        <div className="mt-px grid gap-px border-x border-b border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
+          {site.stack.map((group, i) => (
             <Reveal
-              key={item.name}
-              as="li"
-              variant="pop"
-              delay={i * 0.05}
-              duration={0.5}
-              className="flex items-center justify-center bg-surface py-8"
+              key={group.label}
+              variant="fade-up"
+              delay={i * 0.08}
+              className="bg-surface p-7"
             >
-              <StackIcon
-                icon={item.icon}
-                title={item.name}
-                className="h-8 w-8 text-muted transition-colors duration-300 hover:text-accent"
-              />
+              <h3 className="font-mono text-xs tracking-widest text-accent">
+                {group.label}
+              </h3>
+              <ul className="mt-5 space-y-3">
+                {group.items.map((item) => (
+                  <li
+                    key={item.name}
+                    className="flex items-center gap-3 font-body text-sm text-text"
+                  >
+                    {item.icon ? (
+                      <StackIcon
+                        icon={item.icon}
+                        className="h-4 w-4 shrink-0 text-muted"
+                      />
+                    ) : (
+                      <span
+                        aria-hidden
+                        className="flex h-4 w-4 shrink-0 items-center justify-center"
+                      >
+                        <span className="h-px w-2 bg-muted" />
+                      </span>
+                    )}
+                    {item.name}
+                  </li>
+                ))}
+              </ul>
             </Reveal>
           ))}
-        </ul>
+        </div>
       </Container>
     </section>
   );

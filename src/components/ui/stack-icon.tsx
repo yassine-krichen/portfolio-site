@@ -1,48 +1,83 @@
 import {
-  siNextdotjs,
-  siNestjs,
-  siFastapi,
-  siTypescript,
-  siPostgresql,
-  siRedis,
+  siAngular,
+  siClaudecode,
   siDocker,
+  siDotnet,
+  siExpress,
+  siFastapi,
+  siGithubactions,
+  siGitlab,
+  siGraphql,
+  siJavascript,
+  siLangchain,
+  siLanggraph,
+  siModelcontextprotocol,
+  siMongodb,
+  siMysql,
+  siNestjs,
+  siNextdotjs,
+  siOllama,
+  siPostgresql,
   siPrisma,
   siPython,
+  siReact,
+  siRedis,
+  siSharp,
+  siSpringboot,
+  siTypescript,
   type SimpleIcon,
 } from 'simple-icons';
 
 const ICONS: Record<string, SimpleIcon> = {
-  siNextdotjs,
-  siNestjs,
-  siFastapi,
-  siTypescript,
-  siPostgresql,
-  siRedis,
+  siAngular,
+  siClaudecode,
   siDocker,
+  siDotnet,
+  siExpress,
+  siFastapi,
+  siGithubactions,
+  siGitlab,
+  siGraphql,
+  siJavascript,
+  siLangchain,
+  siLanggraph,
+  siModelcontextprotocol,
+  siMongodb,
+  siMysql,
+  siNestjs,
+  siNextdotjs,
+  siOllama,
+  siPostgresql,
   siPrisma,
   siPython,
+  siReact,
+  siRedis,
+  siSharp,
+  siSpringboot,
+  siTypescript,
 };
 
 type StackIconProps = {
   icon: string;
-  title: string;
   className?: string;
 };
 
-/** Renders a brand mark from simple-icons path data, tinted via currentColor. */
-export function StackIcon({ icon, title, className }: StackIconProps) {
+/**
+ * Brand mark from simple-icons path data, tinted via currentColor.
+ * Decorative: the item's name is always rendered next to it.
+ */
+export function StackIcon({ icon, className }: StackIconProps) {
   const data = ICONS[icon];
   if (!data) return null;
 
   return (
     <svg
-      role="img"
-      aria-label={title}
+      aria-hidden
+      focusable="false"
       viewBox="0 0 24 24"
       className={className}
       fill="currentColor"
     >
-      <title>{title}</title>
       <path d={data.path} />
     </svg>
   );

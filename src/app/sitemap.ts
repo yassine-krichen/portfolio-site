@@ -1,14 +1,21 @@
 import type { MetadataRoute } from 'next';
 
-import { SITE_URL } from '@/content/site';
+import { SITE_URL, site } from '@/content/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
   return [
     {
       url: SITE_URL,
-      lastModified: new Date(),
+      lastModified: now,
       changeFrequency: 'monthly',
       priority: 1,
     },
+    ...site.caseStudies.map((study) => ({
+      url: `${SITE_URL}/work/${study.slug}`,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
   ];
 }

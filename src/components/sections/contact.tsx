@@ -2,12 +2,12 @@ import { Container } from '@/components/layout/container';
 import { Reveal } from '@/components/ui/reveal';
 import { SectionLabel } from '@/components/ui/section-label';
 import { SplitText } from '@/components/ui/split-text';
-import { site, hasLink } from '@/content/site';
+import { site, hasLink, displayUrl } from '@/content/site';
 
 const socialLinks = [
   { label: 'Email', value: site.email, href: `mailto:${site.email}` },
-  { label: 'LinkedIn', value: 'linkedin.com', href: site.linkedin },
-  { label: 'GitHub', value: 'github.com', href: site.github },
+  { label: 'LinkedIn', value: displayUrl(site.linkedin), href: site.linkedin },
+  { label: 'GitHub', value: displayUrl(site.github), href: site.github },
 ];
 
 export function Contact() {
@@ -43,15 +43,15 @@ export function Contact() {
                       : {})}
                     className="group flex items-center justify-between bg-surface p-6 transition-colors duration-300 hover:bg-surface-2"
                   >
-                    <span>
+                    <span className="min-w-0">
                       <span className="block font-mono text-xs tracking-widest text-muted uppercase">
                         {link.label}
                       </span>
-                      <span className="mt-1 block font-body text-base text-text">
+                      <span className="mt-1 block font-body text-base break-words text-text">
                         {link.value}
                       </span>
                     </span>
-                    <span className="text-muted transition-colors group-hover:text-accent">
+                    <span aria-hidden className="ml-3 shrink-0 text-muted transition-colors group-hover:text-accent">
                       ↗
                     </span>
                   </a>

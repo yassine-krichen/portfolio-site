@@ -15,15 +15,15 @@ export function About() {
           <div className="md:col-span-5">
             <Reveal variant="clip-left" duration={0.85}>
               <h2 className="font-display text-3xl font-bold leading-tight tracking-tight text-text md:text-5xl">
-                From database schema to the last pixel.
+                {site.about.heading}
               </h2>
             </Reveal>
           </div>
 
           <div className="md:col-span-6 md:col-start-7">
             <div className="space-y-6">
-              {site.about.map((paragraph, i) => (
-                <Reveal key={i} variant="fade-up" delay={0.1 + i * 0.12}>
+              {site.about.paragraphs.map((paragraph, i) => (
+                <Reveal key={paragraph} variant="fade-up" delay={0.1 + i * 0.12}>
                   <p className="font-body text-lg leading-relaxed text-muted">
                     {paragraph}
                   </p>
@@ -32,6 +32,38 @@ export function About() {
             </div>
           </div>
         </div>
+
+        <Reveal variant="fade" delay={0.1}>
+          <h3 className="mt-20 font-mono text-xs tracking-widest text-muted uppercase">
+            Education
+          </h3>
+        </Reveal>
+        <ul className="mt-6 border-t border-hairline">
+          {site.education.map((school) => (
+            <li key={school.institution} className="border-b border-hairline">
+              <Reveal variant="fade">
+                <div className="grid gap-2 py-6 md:grid-cols-12 md:gap-8">
+                  <p className="font-display text-lg font-semibold tracking-tight text-text md:col-span-5">
+                    {school.institution}
+                  </p>
+                  <div className="md:col-span-4">
+                    <p className="font-body text-base text-text">
+                      {school.program}
+                    </p>
+                    {school.note && (
+                      <p className="mt-1 font-body text-base text-muted">
+                        {school.note}
+                      </p>
+                    )}
+                  </div>
+                  <p className="font-mono text-xs text-muted md:col-span-3 md:pt-1 md:text-right">
+                    {school.period}
+                  </p>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );
