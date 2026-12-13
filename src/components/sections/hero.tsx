@@ -13,6 +13,8 @@ import { SplitText } from '@/components/ui/split-text';
 import { EASE_OUT } from '@/lib/motion';
 import { site } from '@/content/site';
 
+import { MeasurementLog } from './measurement-log';
+
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
@@ -20,9 +22,9 @@ export function Hero() {
     target: ref,
     offset: ['start start', 'end start'],
   });
-  // Parallax: background initials drift up slower than the scroll.
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '38%']);
-  const bgOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.2]);
+  // Parallax: the log panel drifts slower than the page and fades out.
+  const panelY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
+  const panelOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   return (
     <section
@@ -30,16 +32,8 @@ export function Hero() {
       id="top"
       className="relative flex min-h-svh items-center overflow-hidden border-b border-hairline"
     >
-      {/* parallax background element — oversized initials, not a gradient/blob */}
-      <motion.div
-        aria-hidden
-        style={reduceMotion ? undefined : { y: bgY, opacity: bgOpacity }}
-        className="pointer-events-none absolute -right-[6vw] top-1/2 -translate-y-1/2 select-none font-display text-[42vw] font-bold leading-none text-surface-2 md:text-[34vw]"
-      >
-        YK
-      </motion.div>
-
-      <Container className="relative">
+      <Container className="relative grid items-center gap-16 py-28 lg:grid-cols-12">
+        <div className="lg:col-span-7">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -58,8 +52,12 @@ export function Hero() {
         </motion.div>
 
         <h1 className="max-w-4xl">
-          <span className="block font-display text-[clamp(2.75rem,9vw,7rem)] font-bold leading-[0.95] tracking-tight text-text">
-            <SplitText text={site.name} by="char" stagger={0.035} />
+          <span className="block font-display text-[clamp(2.75rem,8vw,6.25rem)] font-bold leading-[0.95] tracking-tight text-text">
+            {site.name.split(' ').map((word, i) => (
+              <span key={word} className="block whitespace-nowrap">
+                <SplitText text={word} by="char" delay={i * 0.25} stagger={0.035} />
+              </span>
+            ))}
           </span>
           <span className="mt-3 block font-display text-[clamp(1.25rem,3.4vw,2.25rem)] font-medium tracking-tight text-accent">
             <SplitText text={site.role} by="word" delay={0.5} stagger={0.06} />
@@ -113,6 +111,14 @@ export function Hero() {
           >
             Get in touch
           </a>
+        </motion.div>
+        </div>
+
+        <motion.div
+          style={reduceMotion ? undefined : { y: panelY, opacity: panelOpacity }}
+          className="hidden lg:col-span-5 lg:block"
+        >
+          <MeasurementLog />
         </motion.div>
       </Container>
     </section>

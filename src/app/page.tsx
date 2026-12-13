@@ -1,5 +1,6 @@
 import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
+import { ScrollProgress } from '@/components/ui/scroll-progress';
 import { Hero } from '@/components/sections/hero';
 import { Work } from '@/components/sections/work';
 import { Experience } from '@/components/sections/experience';
@@ -13,6 +14,7 @@ import { Contact } from '@/components/sections/contact';
 export default function Home() {
   return (
     <>
+      <ScrollProgress />
       <SiteHeader />
       <main id="main">
         <Hero />

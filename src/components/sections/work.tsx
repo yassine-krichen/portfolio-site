@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import { Container } from '@/components/layout/container';
 import { ProjectLinks } from '@/components/ui/project-links';
+import { ProjectMark } from '@/components/ui/project-mark';
 import { Reveal } from '@/components/ui/reveal';
 import { SectionLabel } from '@/components/ui/section-label';
 import { site } from '@/content/site';
@@ -37,14 +38,19 @@ export function Work() {
               className="group border-b border-hairline transition-colors duration-300 hover:bg-surface"
             >
               <Reveal variant="fade-up">
-                <article className="relative grid gap-6 py-8 lg:grid-cols-12 lg:items-start lg:gap-8 lg:py-10">
+                <article className="relative grid gap-6 px-5 py-8 md:px-8 lg:grid-cols-12 lg:items-start lg:gap-8 lg:py-10">
                   <div className="lg:col-span-5">
                     <p className="flex items-center gap-3 font-mono text-[0.7rem] tracking-widest text-muted uppercase">
                       <span>{study.kind}</span>
                       <span aria-hidden className="h-3 w-px bg-hairline" />
                       <span>{study.period}</span>
                     </p>
-                    <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-text transition-colors group-hover:text-accent md:text-3xl">
+                    <div className="mt-4 flex items-center gap-4">
+                    <ProjectMark
+                      slug={study.slug}
+                      className="h-9 w-9 shrink-0 transition-transform duration-500 group-hover:rotate-90"
+                    />
+                    <h3 className="font-display text-2xl font-semibold tracking-tight text-text transition-colors group-hover:text-accent md:text-3xl">
                       <Link
                         href={`/work/${study.slug}`}
                         className="after:absolute after:inset-0 after:content-['']"
@@ -53,6 +59,7 @@ export function Work() {
                         <span className="sr-only">: read the case study</span>
                       </Link>
                     </h3>
+                    </div>
                     <p className="mt-3 max-w-md font-body text-base leading-relaxed text-muted">
                       {study.tagline}
                     </p>
@@ -92,7 +99,7 @@ export function Work() {
           {site.clientDeliveries.map((client) => (
             <li key={client.name} className="border-b border-hairline">
               <Reveal variant="fade">
-                <article className="grid gap-4 py-7 lg:grid-cols-12 lg:items-start lg:gap-8">
+                <article className="grid gap-4 px-5 py-7 md:px-8 lg:grid-cols-12 lg:items-start lg:gap-8">
                   <h4 className="font-display text-xl font-semibold tracking-tight text-text lg:col-span-3">
                     {client.name}
                   </h4>

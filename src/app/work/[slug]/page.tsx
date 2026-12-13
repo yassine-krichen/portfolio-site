@@ -5,9 +5,13 @@ import { notFound } from 'next/navigation';
 import { Container } from '@/components/layout/container';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { SiteHeader } from '@/components/layout/site-header';
+import { FlowDiagram } from '@/components/ui/flow-diagram';
+import { ProjectCover } from '@/components/ui/project-cover';
 import { ProjectLinks } from '@/components/ui/project-links';
+import { ScrollProgress } from '@/components/ui/scroll-progress';
 import { Reveal } from '@/components/ui/reveal';
 import { SectionLabel } from '@/components/ui/section-label';
+import { projectFlows } from '@/content/project-flows';
 import { getCaseStudy, site } from '@/content/site';
 
 type CaseStudyPageProps = {
@@ -63,6 +67,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   const study = getCaseStudy(slug);
   if (!study) notFound();
 
+  const flow = projectFlows[study.slug];
   const index = site.caseStudies.findIndex((item) => item.slug === slug);
   const count = site.caseStudies.length;
   const previous = site.caseStudies[(index - 1 + count) % count];
@@ -70,11 +75,13 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
   return (
     <>
+      <ScrollProgress />
       <SiteHeader />
       <main id="main" className="pt-14">
         <article>
           <header className="border-b border-hairline py-20 md:py-28">
-            <Container>
+            <Container className="grid items-end gap-12 lg:grid-cols-12">
+              <div className="lg:col-span-7">
               <Link
                 href="/#work"
                 className="font-mono text-xs tracking-widest text-muted uppercase transition-colors hover:text-accent"
@@ -98,8 +105,34 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                 links={study.links}
                 className="mt-8"
               />
+              </div>
+              <Reveal variant="fade" className="lg:col-span-5">
+                <ProjectCover study={study} />
+              </Reveal>
             </Container>
           </header>
+
+          {flow && (
+            <section
+              aria-labelledby="flow-heading"
+              className="border-b border-hairline py-16 md:py-20"
+            >
+              <Container>
+                <h2 id="flow-heading">
+                  <SectionLabel>./how-it-works</SectionLabel>
+                </h2>
+                <div className="mt-10">
+                  <FlowDiagram steps={flow} />
+                </div>
+                {flow.some((step) => step.gate) && (
+                <p className="mt-8 font-mono text-[0.7rem] text-muted">
+                  <span aria-hidden className="mr-2 inline-block h-2 w-2 bg-accent align-middle" />
+                  filled step = a human or a hard guard decides
+                </p>
+                )}
+              </Container>
+            </section>
+          )}
 
           <Container className="grid gap-14 py-16 md:py-24 lg:grid-cols-12 lg:gap-16">
             <aside className="lg:col-span-4">
