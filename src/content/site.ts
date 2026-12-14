@@ -294,7 +294,7 @@ const caseStudies: CaseStudy[] = [
     kind: 'internship build',
     period: 'Feb – Jun 2025',
     context:
-      'Co-built with Talel Turki during my internship at Sofrecom Tunisie (Orange Group). It was picked over earlier intern attempts, shipped to production and led to a job offer to maintain it. It was also our end-of-studies project at ISET Charguia, named best capstone of 2025. The repositories hold synthetic data.',
+      'Co-built with Talel Turki during my internship at Sofrecom Tunisie (Orange Group). It was picked over earlier intern attempts and shipped to production, and the team asked me to stay on afterwards; I had planned from day one to continue my studies. It was also our end-of-studies project at ISET Charguia, named best capstone of 2025. The repositories hold synthetic data.',
     problem:
       'The roughly 40-person FTTH installation team tracked requests through email threads and shared files. In a thread nobody can tell which phase a request is stuck in, who touched it last, or whether a deadline is at risk.',
     built: [
@@ -484,7 +484,7 @@ const experience: Experience[] = [
     period: 'Feb – Jun 2025',
     location: 'Tunis, Tunisia',
     summary:
-      'Co-built TickIT with Talel Turki, replacing email-and-file tracking for Orange’s 40-person FTTH installation team. It was picked over earlier intern attempts, shipped to production and earned a job offer to maintain it.',
+      'Co-built TickIT with Talel Turki, replacing email-and-file tracking for Orange’s 40-person FTTH installation team. It was picked over earlier intern attempts and shipped to production, and the team asked me to stay on after the internship.',
     highlights: [
       { figure: '8 ms', label: 'avg notification, 35 ms P95' },
       { figure: '−60%', label: 'prompt tokens with RAG' },
@@ -504,18 +504,18 @@ const experience: Experience[] = [
     role: 'Full Stack Developer Intern',
     period: 'Jan – Feb 2024',
     location: 'Tunis, Tunisia',
-    summary: 'Performance work on a Next.js CRM: fewer re-renders and a faster build.',
+    summary:
+      'Built three settings modules for a client-facing Next.js CRM, in an Agile Scrum team.',
     highlights: [
-      { figure: '58 → 4', label: 'components re-rendered on detail open' },
-      { figure: '−46%', label: 'render time' },
-      { figure: '42.4 → 2.8 s', label: 'cold compile, Babel to SWC' },
-      { figure: '−75%', label: 'sign-in Total Blocking Time' },
+      { figure: '3', label: 'CRM modules shipped: roles, users, products' },
+      { figure: '10+', label: 'React components refactored' },
     ],
     points: [
-      'Moved panel state into a store, which cut detail-open re-renders from 58 components to 4.',
-      'Migrated the build from Babel to SWC.',
+      'Each module came with AG Grid search, sort, Excel/CSV export and lifecycle actions: invite, block, duplicate, restore, delete.',
+      'Moved my modules onto the team’s shared Zustand state pattern, with its persistence middleware, during a team-wide performance pass.',
+      'Ant Design theming for a consistent, responsive UI across the modules.',
     ],
-    stack: ['Next.js', 'Zustand', 'SWC'],
+    stack: ['Next.js', 'Zustand', 'AG Grid', 'Ant Design'],
   },
   {
     company: 'AHEADIT Group',
@@ -718,7 +718,7 @@ export const site = {
     heading: 'From the retrieval pipeline to the last pixel.',
     paragraphs: [
       'I’m an AI and full-stack engineer. I’m in the engineering cycle at INSAT in Tunis, after a B.Sc. at ISET Charguia where I graduated valedictorian, ranked first in all three years.',
-      'Four internships so far, across AI, telecom, CRM and ERP work. At ST2i I built an agentic RAG platform on my own. At Sofrecom (Orange) I co-built TickIT, which went to production and led to a job offer.',
+      'Four internships so far, across AI, telecom, CRM and ERP work. At ST2i I built an agentic RAG platform on my own. At Sofrecom (Orange) I co-built TickIT, which was picked over earlier intern attempts and went to production.',
       'Outside school I take freelance projects for small businesses, including US-based ones, and I publish what I build. The repositories are public, and each README says how a number was measured and where it stops holding.',
     ],
   },
